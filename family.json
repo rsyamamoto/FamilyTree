@@ -1,0 +1,320 @@
+{
+    "name": "Sagitaro Harry Yamamoto (8/12/1882-5/29/1935)",
+    "gender": "M",
+    "spouse": {
+        "name": "Makino Kawate (Kawamoto)"
+    },
+    "children": [
+        {
+            "name": "Harry Masato Yamamoto (5/13/1913-9/7/1974)",
+            "gender": "M",
+            "spouse": {
+                "name": "Kimi Sugimoto (1914-1995)",
+                "gender": "F"
+            },
+            "children": [
+                {
+                    "name": "Kayko (11/1935)",
+                    "spouse": {
+                        "name": "Hideo Watanabe"
+                    },
+                    "children": [
+                        {
+                            "name": "Sheryl Sueo Watanabe"
+                        },
+                        {
+                            "name": "Jill Midori Watanabe"
+                        },
+                        {
+                            "name": "Joy Kimi Watanabe"
+                        },
+                        {
+                            "name": "Stacy Miya Watanabe"
+                        }
+                    ]
+                },
+                {
+                    "name": "Nobuko/Yumiko (4/1938-11/3/1940)",
+                    "children": []
+                },
+                {
+                    "name": "Wayne Naboru Yamamoto (2/1937)",
+                    "children": []
+                },
+                {
+                    "name": "Harry Masayuki Yamamoto (11/1941)",
+                    "children": []
+                },
+                {
+                    "name": "Polly Yumiko Yamamoto (6/1944-2016)",
+                    "children": []
+                },
+                {
+                    "name": "Jim MasafumiYamamoto (5/1947)",
+                    "children": []
+                },
+                {
+                    "name": "Joe Zenas Yamamoto (8/1950)",
+                    "children": []
+                }                   
+            ]
+        },
+        {
+            "name": "Kimi Yamamoto (11/1914-12/19/2019)",
+            "spouse": {
+                "name": "Michio Shinoda"
+            },
+            "children": [
+                {
+                    "name": "Frank",
+                    "children": []
+                },
+                {
+                    "name": "Victor",
+                    "gender": "F",
+                    "children": []
+                },
+                {
+                    "name": "Ronnie",
+                    "gender": "F",
+                    "children": []
+                },
+                {
+                    "name": "Ellen",
+                    "gender": "M",
+                    "children": []
+                }
+            ]
+        },        
+        {
+            "name": "Sue Yamamoto (12/17/1917-12/18/2011)",
+            "spouse": {
+                "name": "Kiyoshi (Susie) Matsumura"
+            },
+            "children": [
+                {
+                    "name": "Judy",
+                    "children": []
+                },
+                {
+                    "name": "Bruce",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "Teyo (Jo) Yamamoto (4/20/1921)",
+            "spouse": {
+                "name": "Jimmy Yamauchi, Aki Hayashi"
+            },
+            "children": [
+                {
+                    "name": "Jimmy Yamauchi",
+                    "children": []
+                },
+                {
+                    "name": "Carol Hayashi",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "Maria Yamamoto (3/1/1923)",
+            "spouse": {
+                "name": "Isamu (Sam) Asamoto"
+            },
+            "children": [
+                {
+                    "name": "Brian",
+                    "children": []
+                },
+                {
+                    "name": "Glen",
+                    "children": []
+                },
+                {
+                    "name": "Thea Jean",
+                    "children": []
+                }                
+            ]
+        },          
+        {
+            "name": "Aiko (Auzy) Yamamoto (5/15/1925-12/19/2019)",
+            "spouse": {
+                "name": "Koichi (Shig)Arita"
+            },
+            "children": [
+                {
+                    "name": "Kathy",
+                    "children": []
+                },
+                {
+                    "name": "Robin",
+                    "gender": "F",
+                    "children": []
+                },
+                {
+                    "name": "Carolyn Sue",
+                    "gender": "F",
+                    "children": []
+                },
+                {
+                    "name": "David",
+                    "gender": "M",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "Richard Yamamoto (5/27/1927)",
+            "gender": "M",
+            "spouse": {
+                "name": "Mary Sakaguchi",
+                "gender": "F"
+            },
+            "children": [
+                {
+                    "name": "Linda",
+                    "spouse": {
+                        "name": "Mark Sawyer"
+                    },
+                    "children": [
+                        {
+                            "name": "Matthew",
+                            "children": []
+                        },
+                        {
+                            "name": "Carolyn",
+                            "gender": "F",
+                            "children": []
+                        },
+                        {
+                            "name": "Jonathan",
+                            "spouse": {
+                                "name": "Alyssa"
+                            },
+                            "children": [
+                                {
+                                    "name": "Jace"
+                                },
+                                {
+                                    "name": "Rylie"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Katherine",
+                            "gender": "F",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Gail",
+                    "gender": "F",
+                    "children": []
+                },
+                {
+                    "name": "Diane",
+                    "gender": "F",
+                    "children": []
+                },
+                {
+                    "name": "Debbie",
+                    "spouse": {
+                        "name": "Dave Storz, Steve Neiswonger"
+                    },
+                    "children": [
+                        {
+                            "name": "Damian Storz",
+                            "spouse": {
+                                "name": "Beth"
+                            },
+                            "children": [
+                                {
+                                    "name": "Cora"
+                                },
+                                {
+                                    "name": "Chloe"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Richard",
+                    "children": [
+                        {
+                            "name": "Abigail",
+                            "spouse": {
+                                "name": "Randy Workman"
+                            },
+                                "children": [
+                                    {
+                                        "name": "Eli"
+                                    }
+                                ]
+                        },
+                        {
+                            "name": "Rich"
+                        }
+                    ]
+                },
+                {
+                    "name": "Robert",
+                    "spouse": {
+                        "name": "Sonia"
+                    },
+                    "children": [
+                        {
+                            "name": "Alex",
+                            "spouse": {
+                              "name": "Brooke Nichols"
+                       },
+                            "children": [
+                                {
+                                    "name": "Reign"
+                                },
+                                {
+                                    "name": "Violet"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Briana",
+                            "gender": "F",
+                            "children": []
+                        },
+                        {
+                            "name": "Steven",
+                            "children": [
+                                {
+                                    "name": "Coco Pebbles"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Mani",
+                            "gender": "F"
+                        },
+                        {
+                            "name": "Butchy",
+                            "gender": "M"
+                        }
+                    ]
+                },
+                {
+                    "name": "JoAnn",
+                    "gender": "F",
+                    "children": [
+                        {
+                            "name": "Timothy",
+                            "gender": "M",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
