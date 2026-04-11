@@ -424,8 +424,9 @@
                 },
                 {
                     "name": "Debbie Yamamoto",
+                    "photoFull": "photos/RichardYamamoto/debbie_family.jpg",
                     "spouse": {
-                        "name": "Dave Storz, Steve Neiswonger"
+                        "name": "Dave Storz, BF: Steve Neiswonger"
                     },
                     "children": [
                         {
@@ -451,6 +452,7 @@
                     "children": [
                         {
                             "name": "Abigail",
+                            "photoFull": "photos/RichardYamamoto/abigail_family.jpg",
                             "spouse": {
                                 "name": "Randy Workman"
                             },
@@ -476,6 +478,7 @@
                     "children": [
                         {
                             "name": "Alex Galvez",
+                            "photoFull": "photos/RichardYamamoto/alex_family.jpg",
                             "spouse": {
                               "name": "Brooke Nichols"
                        },
@@ -496,6 +499,7 @@
                         },
                         {
                             "name": "Steven Yamamoto",
+                            "photoFull": "photos/RichardYamamoto/steven_family.jpg",
                             "children": [
                                 {
                                     "name": "Coco Pebbles"
@@ -518,6 +522,7 @@
                 },
                 {
                     "name": "JoAnn Yamamoto",
+                    "photoFull": "photos/RichardYamamoto/joann_family.jpg",
                     "children": [
                         {
                             "name": "Timothy Ojima",
