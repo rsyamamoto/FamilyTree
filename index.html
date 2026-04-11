@@ -121,7 +121,7 @@
 </head>
 
 <body>
-  <h1>Family Tree 1</h1>
+  <h1>Family Tree 2</h1>
 
   <div id="tree"></div>
 
@@ -246,7 +246,11 @@
     closeBtn.addEventListener("touchstart", (e) => {
       e.stopPropagation();
       e.preventDefault();
+
       moved = false;
+
+      // Prevent drag from interfering
+      selectedBox.style.pointerEvents = "none";
     }, { passive: false });
 
     closeBtn.addEventListener("click", (e) => {
@@ -254,7 +258,10 @@
       moved = false;
 
       selectedBox.classList.remove("visible");
-      setTimeout(() => selectedBox.classList.add("hidden"), 250);
+      setTimeout(() => {
+        selectedBox.classList.add("hidden");
+        selectedBox.style.pointerEvents = ""; // restore
+      }, 250);
     });
 
     let moved = false;
@@ -363,6 +370,47 @@
           }, 250);
         }
       });
+    })();
+
+    /* PINCH‑TO‑ZOOM */
+    (function enablePinchZoom() {
+      const img = document.getElementById("selectedImg");
+
+      let scale = 1;
+      let lastDistance = 0;
+
+      img.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          lastDistance = getDistance(e.touches[0], e.touches[1]);
+        }
+      }, { passive: false });
+
+      img.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+
+          const newDist = getDistance(e.touches[0], e.touches[1]);
+          const delta = newDist - lastDistance;
+
+          scale += delta * 0.003;
+          scale = Math.max(0.5, Math.min(scale, 4));
+
+          img.style.transform = `scale(${scale})`;
+
+          lastDistance = newDist;
+        }
+      }, { passive: false });
+
+      img.addEventListener("touchend", () => {
+        lastDistance = 0;
+      });
+
+      function getDistance(t1, t2) {
+        const dx = t2.clientX - t1.clientX;
+        const dy = t2.clientY - t1.clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
     })();
 
     /* CLICK-TO-CLOSE (image only) */
