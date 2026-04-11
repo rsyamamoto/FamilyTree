@@ -144,7 +144,7 @@
       .then(r => r.json())
       .then(data => {
         document.getElementById("tree").appendChild(buildPerson(data));
-        collapseAll(); // 🔥 collapse everything on start
+        collapseAll(); // collapse everything on start
       });
 
     function buildPerson(person) {
@@ -240,7 +240,11 @@
       });
     }
 
-    document.getElementById("closePhotoBtn").addEventListener("click", () => {
+    /* FIXED CLOSE BUTTON */
+    document.getElementById("closePhotoBtn").addEventListener("click", (e) => {
+      e.stopPropagation();  // prevent drag-click logic from interfering
+      moved = false;        // force click to be treated as a real click
+
       const box = document.getElementById("selectedPhoto");
       box.classList.remove("visible");
       setTimeout(() => box.classList.add("hidden"), 250);
@@ -248,6 +252,7 @@
 
     let moved = false;
 
+    /* DRAG-TO-MOVE */
     (function enableDrag() {
       const box = document.getElementById("selectedPhoto");
       let offsetX = 0, offsetY = 0;
@@ -297,6 +302,7 @@
       }
     })();
 
+    /* CLICK-TO-CLOSE (image only) */
     document.getElementById("selectedPhoto").addEventListener("click", (e) => {
       if (moved) return;
 
@@ -307,6 +313,7 @@
       }
     });
 
+    /* PINCH-TO-ZOOM */
     (function enablePinchZoom() {
       const img = document.getElementById("selectedImg");
       const box = document.getElementById("selectedPhoto");
