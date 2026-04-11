@@ -397,9 +397,13 @@
                 {
                     "name": "Gail Yamamoto",
                     "spouse": {
-                        "name": "BF: Denny Wright"
+                        "name": "BF: Denny Wight"
                     },
-                    "children": []
+                    "children": [
+                      {
+                        "name": "Trevor"
+                      }
+                    ]
                 },
                 {
                     "name": "Diane Yamamoto",
