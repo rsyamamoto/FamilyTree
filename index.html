@@ -240,14 +240,22 @@
       });
     }
 
-    /* FIXED CLOSE BUTTON */
-    document.getElementById("closePhotoBtn").addEventListener("click", (e) => {
-      e.stopPropagation();  // prevent drag-click logic from interfering
-      moved = false;        // force click to be treated as a real click
+    /* ANDROID-SAFE CLOSE BUTTON */
+    const closeBtn = document.getElementById("closePhotoBtn");
+    const selectedBox = document.getElementById("selectedPhoto");
 
-      const box = document.getElementById("selectedPhoto");
-      box.classList.remove("visible");
-      setTimeout(() => box.classList.add("hidden"), 250);
+    closeBtn.addEventListener("touchstart", (e) => {
+      e.stopPropagation();
+      e.preventDefault();   // 🔥 REQUIRED FOR ANDROID PIXEL
+      moved = false;
+    }, { passive: false });
+
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      moved = false;
+
+      selectedBox.classList.remove("visible");
+      setTimeout(() => selectedBox.classList.add("hidden"), 250);
     });
 
     let moved = false;
@@ -306,10 +314,9 @@
     document.getElementById("selectedPhoto").addEventListener("click", (e) => {
       if (moved) return;
 
-      const box = document.getElementById("selectedPhoto");
       if (e.target.id === "selectedImg") {
-        box.classList.remove("visible");
-        setTimeout(() => box.classList.add("hidden"), 250);
+        selectedBox.classList.remove("visible");
+        setTimeout(() => selectedBox.classList.add("hidden"), 250);
       }
     });
 
