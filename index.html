@@ -60,31 +60,60 @@
     /* Large selected photo viewer */
     .selected-photo {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      top: 20px;
+      left: 20px;
       border: 3px solid #444;
       background: white;
       padding: 6px;
       border-radius: 8px;
       z-index: 1000;
+
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      cursor: grab;
+    }
+
+    .selected-photo.visible {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .selected-photo img {
       max-width: 90vw;
       max-height: 70vh;
       border-radius: 6px;
+      transform-origin: center center;
+      transition: transform 0.1s ease-out;
     }
 
-    .selected-photo.hidden {
-      display: none;
+    .selected-photo:active {
+      cursor: grabbing;
     }
 
-    .selected-photo:hover {
+    /* Close button */
+    .close-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
       cursor: pointer;
-      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
     }
 
-    /* MOBILE FIXES */
+    .close-btn:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
     @media (max-width: 600px) {
       .person { margin-left: 10px; }
       .children { margin-left: 15px; }
@@ -104,6 +133,7 @@
 
   <!-- Large selected photo viewer -->
   <div id="selectedPhoto" class="selected-photo hidden">
+    <button id="closePhotoBtn" class="close-btn">✕</button>
     <img id="selectedImg" />
   </div>
 
@@ -114,6 +144,7 @@
       .then(r => r.json())
       .then(data => {
         document.getElementById("tree").appendChild(buildPerson(data));
+        collapseAll(); // 🔥 collapse everything on start
       });
 
     function buildPerson(person) {
@@ -130,7 +161,6 @@
       toggle.textContent = hasChildren ? "-" : "•";
       header.appendChild(toggle);
 
-      // Name or couple with hover + click photo
       if (person.spouse) {
         const couple = document.createElement("span");
         couple.className = "couple";
@@ -166,7 +196,16 @@
       return wrapper;
     }
 
-    // Hover + click photo behavior
+    function collapseAll() {
+      document.querySelectorAll(".children").forEach(box => {
+        box.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".toggle").forEach(t => {
+        if (t.textContent === "-") t.textContent = "+";
+      });
+    }
+
     function addPhotoBehavior(element, photoUrl) {
       if (!photoUrl) return;
 
@@ -176,7 +215,6 @@
       const selectedBox = document.getElementById("selectedPhoto");
       const selectedImg = document.getElementById("selectedImg");
 
-      // Desktop hover preview
       if (!isTouch) {
         element.addEventListener("mouseenter", () => {
           img.src = photoUrl;
@@ -193,17 +231,118 @@
         });
       }
 
-      // Tap or click to show large photo
       element.addEventListener("click", () => {
         selectedImg.src = photoUrl;
         selectedBox.classList.remove("hidden");
-      });
-
-      // Clicking large photo closes it
-      selectedBox.addEventListener("click", () => {
-        selectedBox.classList.add("hidden");
+        requestAnimationFrame(() => {
+          selectedBox.classList.add("visible");
+        });
       });
     }
+
+    document.getElementById("closePhotoBtn").addEventListener("click", () => {
+      const box = document.getElementById("selectedPhoto");
+      box.classList.remove("visible");
+      setTimeout(() => box.classList.add("hidden"), 250);
+    });
+
+    let moved = false;
+
+    (function enableDrag() {
+      const box = document.getElementById("selectedPhoto");
+      let offsetX = 0, offsetY = 0;
+      let dragging = false;
+
+      box.addEventListener("mousedown", startDrag);
+      box.addEventListener("touchstart", startDrag, { passive: false });
+
+      function startDrag(e) {
+        if (e.touches && e.touches.length > 1) return;
+        dragging = true;
+        moved = false;
+
+        const evt = e.touches ? e.touches[0] : e;
+
+        offsetX = evt.clientX - box.offsetLeft;
+        offsetY = evt.clientY - box.offsetTop;
+
+        document.addEventListener("mousemove", drag);
+        document.addEventListener("mouseup", stopDrag);
+
+        document.addEventListener("touchmove", drag, { passive: false });
+        document.addEventListener("touchend", stopDrag);
+
+        e.preventDefault();
+      }
+
+      function drag(e) {
+        if (!dragging) return;
+
+        const evt = e.touches ? e.touches[0] : e;
+
+        box.style.left = (evt.clientX - offsetX) + "px";
+        box.style.top = (evt.clientY - offsetY) + "px";
+
+        moved = true;
+
+        e.preventDefault();
+      }
+
+      function stopDrag() {
+        dragging = false;
+        document.removeEventListener("mousemove", drag);
+        document.removeEventListener("mouseup", stopDrag);
+        document.removeEventListener("touchmove", drag);
+        document.removeEventListener("touchend", stopDrag);
+      }
+    })();
+
+    document.getElementById("selectedPhoto").addEventListener("click", (e) => {
+      if (moved) return;
+
+      const box = document.getElementById("selectedPhoto");
+      if (e.target.id === "selectedImg") {
+        box.classList.remove("visible");
+        setTimeout(() => box.classList.add("hidden"), 250);
+      }
+    });
+
+    (function enablePinchZoom() {
+      const img = document.getElementById("selectedImg");
+      const box = document.getElementById("selectedPhoto");
+
+      let scale = 1;
+      let lastDistance = 0;
+
+      box.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+
+          const t1 = e.touches[0];
+          const t2 = e.touches[1];
+
+          const dx = t2.clientX - t1.clientX;
+          const dy = t2.clientY - t1.clientY;
+
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (lastDistance !== 0) {
+            const delta = distance - lastDistance;
+
+            scale += delta * 0.005;
+            scale = Math.max(0.5, Math.min(scale, 4));
+
+            img.style.transform = `scale(${scale})`;
+          }
+
+          lastDistance = distance;
+        }
+      });
+
+      box.addEventListener("touchend", () => {
+        lastDistance = 0;
+      });
+    })();
   </script>
 </body>
 </html>
