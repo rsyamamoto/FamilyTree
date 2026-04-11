@@ -84,33 +84,36 @@
       max-height: 70vh;
       border-radius: 6px;
       transform-origin: center center;
+      pointer-events: auto;
     }
 
     .selected-photo:active {
       cursor: grabbing;
     }
 
-    /* Close button */
+    /* Close button — highest touch priority */
     .close-btn {
       position: absolute;
       top: 4px;
       right: 4px;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.7);
       color: white;
       border: none;
       border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      font-size: 18px;
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 2000;
+      z-index: 5000;
+      pointer-events: auto;
+      touch-action: manipulation;
     }
 
     .close-btn:hover {
-      background: rgba(0,0,0,0.8);
+      background: rgba(0,0,0,0.85);
     }
 
     @media (max-width: 600px) {
@@ -121,7 +124,8 @@
 </head>
 
 <body>
-  <h1>Family Tree 2</h1>
+  <h1>Family Tree 3</h1>
+  <h2>Mobile device, swipe image down to close</h2>
 
   <div id="tree"></div>
 
@@ -143,7 +147,7 @@
       .then(r => r.json())
       .then(data => {
         document.getElementById("tree").appendChild(buildPerson(data));
-        collapseAll(); // collapse everything on start
+        collapseAll();
       });
 
     function buildPerson(person) {
@@ -239,18 +243,24 @@
       });
     }
 
-    /* ANDROID-SAFE CLOSE BUTTON */
+    /* GLOBAL STATE */
+    let moved = false;
+    let swiping = false;
+    let lastDistance = 0;
+
     const closeBtn = document.getElementById("closePhotoBtn");
     const selectedBox = document.getElementById("selectedPhoto");
 
+    /* X BUTTON — highest priority */
     closeBtn.addEventListener("touchstart", (e) => {
       e.stopPropagation();
       e.preventDefault();
 
       moved = false;
+      swiping = false;
+      lastDistance = 0;
 
-      // Prevent drag from interfering
-      selectedBox.style.pointerEvents = "none";
+      selectedBox.style.transition = "none";
     }, { passive: false });
 
     closeBtn.addEventListener("click", (e) => {
@@ -260,15 +270,13 @@
       selectedBox.classList.remove("visible");
       setTimeout(() => {
         selectedBox.classList.add("hidden");
-        selectedBox.style.pointerEvents = ""; // restore
+        selectedBox.style.transition = "";
       }, 250);
     });
 
-    let moved = false;
-
     /* DRAG-TO-MOVE */
     (function enableDrag() {
-      const box = document.getElementById("selectedPhoto");
+      const box = selectedBox;
       let offsetX = 0, offsetY = 0;
       let dragging = false;
 
@@ -276,7 +284,9 @@
       box.addEventListener("touchstart", startDrag, { passive: false });
 
       function startDrag(e) {
+        if (e.target === closeBtn) return;
         if (e.touches && e.touches.length > 1) return;
+
         dragging = true;
         moved = false;
 
@@ -318,12 +328,11 @@
 
     /* SWIPE-TO-CLOSE */
     (function enableSwipeToClose() {
-      const box = document.getElementById("selectedPhoto");
+      const box = selectedBox;
       const img = document.getElementById("selectedImg");
 
       let startY = 0;
       let currentY = 0;
-      let swiping = false;
       const SWIPE_THRESHOLD = 80;
 
       img.addEventListener("touchstart", (e) => {
@@ -335,7 +344,7 @@
       }, { passive: true });
 
       img.addEventListener("touchmove", (e) => {
-        if (!swiping) return;
+        if (!swiping || e.touches.length > 1) return;
 
         currentY = e.touches[0].clientY;
         const deltaY = currentY - startY;
@@ -377,7 +386,6 @@
       const img = document.getElementById("selectedImg");
 
       let scale = 1;
-      let lastDistance = 0;
 
       img.addEventListener("touchstart", (e) => {
         if (e.touches.length === 2) {
@@ -414,7 +422,7 @@
     })();
 
     /* CLICK-TO-CLOSE (image only) */
-    document.getElementById("selectedPhoto").addEventListener("click", (e) => {
+    selectedBox.addEventListener("click", (e) => {
       if (moved) return;
 
       if (e.target.id === "selectedImg") {
