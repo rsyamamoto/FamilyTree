@@ -121,7 +121,7 @@
 </head>
 
 <body>
-  <h1>Family Tree</h1>
+  <h1>Family Tree 1</h1>
 
   <div id="tree"></div>
 
@@ -307,6 +307,62 @@
         document.removeEventListener("touchmove", drag);
         document.removeEventListener("touchend", stopDrag);
       }
+    })();
+
+    /* SWIPE-TO-CLOSE */
+    (function enableSwipeToClose() {
+      const box = document.getElementById("selectedPhoto");
+      const img = document.getElementById("selectedImg");
+
+      let startY = 0;
+      let currentY = 0;
+      let swiping = false;
+      const SWIPE_THRESHOLD = 80;
+
+      img.addEventListener("touchstart", (e) => {
+        if (e.touches.length > 1) return;
+        swiping = true;
+        startY = e.touches[0].clientY;
+        currentY = startY;
+        moved = false;
+      }, { passive: true });
+
+      img.addEventListener("touchmove", (e) => {
+        if (!swiping) return;
+
+        currentY = e.touches[0].clientY;
+        const deltaY = currentY - startY;
+
+        if (deltaY > 0) {
+          box.style.transform = `translateY(${deltaY}px) scale(0.95)`;
+          box.style.opacity = 1 - Math.min(deltaY / 300, 0.7);
+        }
+
+        e.preventDefault();
+      }, { passive: false });
+
+      img.addEventListener("touchend", () => {
+        if (!swiping) return;
+        swiping = false;
+
+        const deltaY = currentY - startY;
+
+        if (deltaY > SWIPE_THRESHOLD) {
+          box.classList.remove("visible");
+          setTimeout(() => {
+            box.classList.add("hidden");
+            box.style.transform = "";
+            box.style.opacity = "";
+          }, 250);
+        } else {
+          box.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+          box.style.transform = "";
+          box.style.opacity = "";
+          setTimeout(() => {
+            box.style.transition = "";
+          }, 250);
+        }
+      });
     })();
 
     /* CLICK-TO-CLOSE (image only) */
