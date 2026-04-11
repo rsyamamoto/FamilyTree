@@ -1,0 +1,511 @@
+{
+    "name": "Sagitaro Harry Yamamoto (8/12/1882-5/29/1935)",
+    "gender": "M",
+    "spouse": {
+        "name": "Makino Kawate (Kawamoto)"
+    },
+    "children": [
+        {
+            "name": "Harry Masato Yamamoto (5/13/1913-9/7/1974)",
+            "gender": "M",
+            "spouse": {
+                "name": "Kimi Sugimoto (1914-1995)",
+                "gender": "F"
+            },
+            "children": [
+                {
+                    "name": "Kayko (11/1935)",
+                    "spouse": {
+                        "name": "Hideo Watanabe"
+                    },
+                    "children": [
+                        {
+                            "name": "Sheryl Sueo Watanabe"
+                        },
+                        {
+                            "name": "Jill Midori Watanabe"
+                        },
+                        {
+                            "name": "Joy Kimi Watanabe"
+                        },
+                        {
+                            "name": "Stacy Miya Watanabe"
+                        }
+                    ]
+                },
+                {
+                  "name": "Yumiko (4/1938-11/3/1940)",
+                  "children": []
+                },
+                {
+                    "name": "Wayne Naboru Yamamoto (2/1937)",
+                    "spouse": {
+                        "name": "Terumi Fujimoto"
+                    },
+                    "children": [
+                        {
+                            "name": "Martin Yamamoto"
+                        },
+                        {
+                            "name": "Thomas Yamamoto"
+                        }
+                    ]
+                },
+                {
+                    "name": "Harry Masayuki Yamamoto (11/1941)",
+                    "spouse": {
+                        "name": "Shirley Iguchi"
+                    },
+                    "children": [
+                        {
+                            "name": "Melissa Yamamoto"
+                        },
+                        {
+                            "name": "Matthew Minoru Yamamoto",
+                            "spouse": {
+                                "name": "Bridgitte"
+                            }
+                        },
+                        {
+                            "name": "Kimberly Anne Yamamoto"
+                        }
+                    ]
+                },
+                {
+                    "name": "Polly Yumiko Yamamoto (6/1944-2016)",
+                    "spouse": {
+                        "name": "Mikael B. Pickett"
+                    },
+                    "children": [
+                        {
+                            "name": "Jay D. Pickett",
+                            "spouse": {
+                                "name": "Mary Reidburn"
+                            },
+                            "children": [
+                                {
+                                    "name": "Casey Anne Pickett"
+                                },
+                                {
+                                    "name": "Kelly Marie Pickett"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Jim Masafumi Yamamoto (5/1947)",
+                    "spouse": {
+                        "name": "Yoshima Terada"
+                    },
+                    "children": [
+                        {
+                            "name": "Kyle Masami Yamamoto"
+                        },
+                        {
+                            "name": "Miki Lynn Yamamoto"
+                        },
+                        {
+                            "name": "Marc Yoshi Yamamoto"
+                        }
+                    ]
+                },
+                {
+                    "name": "Zenas Joe Yamamoto (8/1950)",
+                    "spouse": {
+                        "name": "Dorothy Ogata"
+                    },
+                    "children": [
+                        {
+                            "name": "Brent Joseph Yamamoto"
+                        },
+                        {
+                            "name": "Michael Masato Yamamoto",
+                            "spouse": {
+                                "name": "Jillian"
+                            },
+                            "children": [
+                                {
+                                    "name": "Chloe Yamamoto"
+                                },
+                                {
+                                    "name": "Lizzie Yamamoto"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Julie Mariko Yamamoto"
+                        }
+                    ]
+                }                   
+            ]
+        },
+        {
+            "name": "Kimi Yamamoto (11/1914-12/19/2019)",
+            "spouse": {
+                "name": "Michio (Mitch) Shinoda"
+            },
+            "children": [
+                {
+                    "name": "Frank Hisao Shinoda",
+                    "spouse": {
+                        "name": "Suzy"
+                    },
+                    "children": [
+                            {
+                                "name": "Suzy Shinoda"
+                            },
+                            {
+                                "name": "Stephen Shinoda"
+                            }
+                    ]
+                },
+                {
+                    "name": "Victor Yuji Shinoda",
+                    "spouse": {
+                        "name": "Peggy"
+                    },
+                    "children": [
+                            {
+                                    "name": "Chris Shinoda"
+                            },
+                            {
+                                    "name": "Kelly Shinoda"
+                            }
+                    ]
+                },
+                {
+                    "name": "Ronnie Shinoda",
+                    "children": []
+                },
+                {
+                    "name": "Ellen Shinoda",
+                    "spouse": {
+                        "name": "Jerry Shimohara"
+                    },  
+                    "children": []
+                }
+            ]
+        },        
+        {
+            "name": "Sue Yamamoto (12/17/1917-12/18/2011)",
+            "spouse": {
+                "name": "Kiyoshi (Suzie) Matsumura"
+            },
+            "children": [
+                {
+                    "name": "Judy Kae Matsumura",
+                    "spouse": {
+                        "name": "John W. Filler"
+                    },  
+                    "children": [
+                        {
+                            "name": "Evan Filler"
+                        },
+                        {
+                            "name": "Nicole Filler"
+                        }   
+                    ]
+                },
+                {
+                    "name": "Bruce Matsumura",
+                    "spouse": {
+                        "name": "Gail Miller"
+                    },
+                    "children": [
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Teyo (Jo) Yamamoto (4/20/1921)",
+            "spouse": {
+                "name": "Jimmy Yamauchi, Aki Hayashi"
+            },
+            "children": [
+                {
+                    "name": "Jimmy Yamauchi",
+                    "spouse": {
+                        "name": "Koko"
+                    },
+                    "children": []
+                },
+                {
+                    "name": "Carol Hayashi",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "Maria (Marie) Yamamoto (3/1/1923)",
+            "spouse": {
+                "name": "Isamu (Sam) Asamoto"
+            },
+            "children": [
+                {
+                    "name": "Brian Asamoto",
+                    "spouse": {
+                        "name": "Sandy"
+                    },  
+                    "children": [
+                        {
+                            "name": "Robert Sam Asamoto",
+                            "spouse": {
+                                "name": "Erin Phipps"
+                            },
+                            "children": [
+                                {
+                                    "name": "Emma Asamoto"
+                                },
+                                {
+                                    "name": "Rylee Asamoto"
+                                }
+                            ]    
+                        },
+                        {
+                            "name": "Amy Asamoto"
+                        }   
+                    ]
+                },
+                {
+                    "name": "Glen Asamoto",
+                    "children": []
+                },
+                {
+                    "name": "Thea Jean Asamoto",
+                    "spouse": {
+                        "name": "David Richard Arita"
+                    },
+                    "children": [
+                            {
+                                "name": "Brandon Skid Arita"
+                            },
+                            {
+                                "name": "Karie Marie Arita"
+                            }
+                    ]
+                }                
+            ]
+        },          
+        {
+            "name": "Aiko (Auzy) Yamamoto (5/15/1925-12/19/2019)",
+            "spouse": {
+                "name": "Koichi (Shig)Arita"
+            },
+            "children": [
+                {
+                    "name": "Kathy Louise Arita",
+                    "children": [
+                        {
+                            "name": "Ryan Akio Yanogi"
+                        }
+                    ]
+                },
+                {
+                    "name": "David Richard Arita",
+                    "spouse": {
+                        "name": "Thea Jean Asamoto"
+                    },  
+                   "children": [
+                            {
+                                "name": "Brandon Skid Arita"
+                            },
+                            {
+                                "name": "Karie Marie Arita"
+                            }
+                    ]
+                },                
+                {
+                    "name": "Robin Mari Arita",
+                    "children": [
+                            {
+                                "name": "Kaitlin Tsuriko Inamasu"
+                            }
+                    ]
+                },
+                {
+                    "name": "Carolyn Sue Arita",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "Richard Yamamoto (5/27/1927)",
+            "gender": "M",
+            "spouse": {
+                "name": "Mary Sakaguchi",
+                "gender": "F"
+            },
+            "children": [
+                {
+                    "name": "Linda Yamamoto",
+                    "spouse": {
+                        "name": "Mark Sawyer"
+                    },
+                    "children": [
+                        {
+                            "name": "Matthew Sawyer",
+                            "children": []
+                        },
+                        {
+                            "name": "Carolyn Mariko Sawyer",
+                            "spouse": {
+                                "name": "Sarah Minkoff"
+                            },
+                            "children": [
+                                {
+                                    "name": "Elliot Sawyer"
+                                },
+                                {
+                                    "name": "Harrison Sawyer"
+                                },
+                                {
+                                    "name": "TBD Sawyer"
+                                }   
+                            ]
+                        },
+                        {
+                            "name": "Jonathan George Sawyer",
+                            "spouse": {
+                                "name": "Alyssa Jauregui"
+                            },
+                            "children": [
+                                {
+                                    "name": "Jace Sawyer"
+                                },
+                                {
+                                    "name": "Rylie Sawyer"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Katherine Makino Sawyer",
+                            "spouse": {
+                                "name": "Chad DeVos"
+                            },
+                            "children": [
+                                {
+                                    "name": "Carson DeVos"
+                                },
+                                {
+                                    "name": "TBD DeVos"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Gail Yamamoto",
+                    "spouse": {
+                        "name": "BF: Denny Wright"
+                    },
+                    "children": []
+                },
+                {
+                    "name": "Diane Yamamoto",
+                    "children": [
+                        {
+                            "name": "Olivia"
+                        },
+                        {
+                            "name": "Kimchi"
+                        }
+                    ]
+                },
+                {
+                    "name": "Debbie Yamamoto",
+                    "spouse": {
+                        "name": "Dave Storz, Steve Neiswonger"
+                    },
+                    "children": [
+                        {
+                            "name": "Damian Storz",
+                            "spouse": {
+                                "name": "Beth Jodoin"
+                            },
+                            "children": [
+                                {
+                                    "name": "Cora Storz"
+                                },
+                                {
+                                    "name": "Chloe Storz"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Richard",
+                    "children": [
+                        {
+                            "name": "Abigail",
+                            "spouse": {
+                                "name": "Randy Workman"
+                            },
+                                "children": [
+                                    {
+                                        "name": "Eli Workman"
+                                    }
+                                ]
+                        },
+                        {
+                            "name": "Rich Yamamoto"
+                        }
+                    ]
+                },
+                {
+                    "name": "Robert Yamamoto",
+                    "spouse": {
+                        "name": "Sonia Hernandez"
+                    },
+                    "children": [
+                        {
+                            "name": "Alex Galvez",
+                            "spouse": {
+                              "name": "Brooke Nichols"
+                       },
+                            "children": [
+                                {
+                                    "name": "Reign Galvez"
+                                },
+                                {
+                                    "name": "Violet Galvez"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Briana Yamamoto",
+                            "children": []
+                        },
+                        {
+                            "name": "Steven Yamamoto",
+                            "children": [
+                                {
+                                    "name": "Coco Pebbles"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Mani",
+                            "gender": "F"
+                        },
+                        {
+                            "name": "Butchy",
+                            "gender": "M"
+                        }
+                    ]
+                },
+                {
+                    "name": "JoAnn Yamamoto",
+                    "children": [
+                        {
+                            "name": "Timothy Ojima",
+                            "gender": "M",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
