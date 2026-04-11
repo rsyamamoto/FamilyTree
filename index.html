@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Family Tree</title>
+
+<style>
+  body { font-family: Arial; padding: 20px; }
+
+  .person {
+    margin-left: 20px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+  }
+
+  .couple, .name {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .children {
+    margin-left: 25px;
+    margin-top: 4px;
+  }
+
+  .toggle {
+    cursor: pointer;
+    padding: 0 4px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    background: #eee;
+    font-size: 12px;
+  }
+
+  .hidden { display: none; }
+
+  /* Hover photo preview */
+  .hover-photo {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    border: 2px solid #555;
+    background: white;
+    padding: 4px;
+    border-radius: 6px;
+    z-index: 999;
+  }
+
+  .hover-photo img {
+    max-width: 160px;
+    max-height: 160px;
+    border-radius: 4px;
+  }
+
+  /* Large selected photo viewer */
+  .selected-photo {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: 3px solid #444;
+    background: white;
+    padding: 6px;
+    border-radius: 8px;
+    z-index: 1000;
+  }
+
+  .selected-photo img {
+    max-width: 500px;
+    max-height: 500px;
+    border-radius: 6px;
+  }
+
+  .selected-photo.hidden {
+    display: none;
+  }
+
+  .selected-photo:hover {
+    cursor: pointer;
+    opacity: 0.9;
+  }
+</style>
+</head>
+
+<body>
+<h1>Family Tree</h1>
+
+<div id="tree"></div>
+
+<!-- Hover preview container -->
+<div id="hoverPreview" class="hover-photo">
+  <img id="hoverImg">
+</div>
+
+<!-- Large selected photo viewer -->
+<div id="selectedPhoto" class="selected-photo hidden">
+  <img id="selectedImg">
+</div>
+
+<script>
+fetch("family.json")
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById("tree").appendChild(buildPerson(data));
+  });
+
+function buildPerson(person) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "person";
+
+  const header = document.createElement("div");
+  header.className = "header";
+
+  const hasChildren = person.children && person.children.length > 0;
+
+  const toggle = document.createElement("span");
+  toggle.className = "toggle";
+  toggle.textContent = hasChildren ? "-" : "•";
+  header.appendChild(toggle);
+
+  // Name or couple with hover + click photo
+  if (person.spouse) {
+    const couple = document.createElement("span");
+    couple.className = "couple";
+    couple.textContent = `${person.name} & ${person.spouse.name}`;
+    addPhotoBehavior(couple, person.photoFull);
+    header.appendChild(couple);
+  } else {
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = person.name;
+    addPhotoBehavior(name, person.photoFull);
+    header.appendChild(name);
+  }
+
+  wrapper.appendChild(header);
+
+  const childrenBox = document.createElement("div");
+  childrenBox.className = "children";
+
+  if (hasChildren) {
+    person.children.forEach(child => {
+      childrenBox.appendChild(buildPerson(child));
+    });
+  }
+
+  wrapper.appendChild(childrenBox);
+
+  toggle.addEventListener("click", () => {
+    const hidden = childrenBox.classList.toggle("hidden");
+    toggle.textContent = hidden ? "+" : "-";
+  });
+
+  return wrapper;
+}
+
+// Hover + click photo behavior
+function addPhotoBehavior(element, photoUrl) {
+  if (!photoUrl) return;
+
+  const preview = document.getElementById("hoverPreview");
+  const img = document.getElementById("hoverImg");
+
+  const selectedBox = document.getElementById("selectedPhoto");
+  const selectedImg = document.getElementById("selectedImg");
+
+  // Hover preview
+  element.addEventListener("mouseenter", () => {
+    img.src = photoUrl;
+    preview.style.display = "block";
+  });
+
+  element.addEventListener("mousemove", (e) => {
+    preview.style.left = (e.pageX + 15) + "px";
+    preview.style.top = (e.pageY + 15) + "px";
+  });
+
+  element.addEventListener("mouseleave", () => {
+    preview.style.display = "none";
+  });
+
+  // Click to show large photo
+  element.addEventListener("click", () => {
+    selectedImg.src = photoUrl;
+    selectedBox.classList.remove("hidden");
+  });
+
+  // Clicking large photo closes it
+  selectedBox.addEventListener("click", () => {
+    selectedBox.classList.add("hidden");
+  });
+}
+</script>
+
+</body>
+</html>

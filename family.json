@@ -332,6 +332,7 @@
         {
             "name": "Richard Yamamoto (5/27/1927)",
             "gender": "M",
+            "photoFull": "photos/RichardYamamoto/dad_family.jpg",
             "spouse": {
                 "name": "Mary Sakaguchi",
                 "gender": "F"
@@ -400,19 +401,23 @@
                         "name": "BF: Denny Wight"
                     },
                     "children": [
-                      {
+                        {
                         "name": "Trevor"
-                      }
+                        }
                     ]
                 },
                 {
                     "name": "Diane Yamamoto",
                     "children": [
                         {
-                            "name": "Olivia"
+                            "name": "Olivia",
+                            "gender": "F",
+                            "photoFull": "photos/RichardYamamoto/olivia.jpg"
                         },
                         {
-                            "name": "Kimchi"
+                            "name": "Kimchi",
+                            "gender": "F",
+                            "photoFull": "photos/RichardYamamoto/kimchi.jpg"
                         }
                     ]
                 },
@@ -429,10 +434,12 @@
                             },
                             "children": [
                                 {
-                                    "name": "Cora Storz"
+                                    "name": "Cora Storz",
+                                    "gender": "F"
                                 },
                                 {
-                                    "name": "Chloe Storz"
+                                    "name": "Chloe Storz",
+                                    "gender": "F"
                                 }
                             ]
                         }
@@ -448,17 +455,20 @@
                             },
                                 "children": [
                                     {
-                                        "name": "Eli Workman"
+                                        "name": "Eli Workman",
+                                        "gender": "M"
                                     }
                                 ]
                         },
                         {
-                            "name": "Rich Yamamoto"
+                            "name": "Rich Yamamoto",
+                            "gender": "M"
                         }
                     ]
                 },
                 {
                     "name": "Robert Yamamoto",
+                    "photoFull": "photos/RichardYamamoto/robert_family.jpg",
                     "spouse": {
                         "name": "Sonia Hernandez"
                     },
@@ -470,10 +480,12 @@
                        },
                             "children": [
                                 {
-                                    "name": "Reign Galvez"
+                                    "name": "Reign Galvez",
+                                    "gender": "M"
                                 },
                                 {
-                                    "name": "Violet Galvez"
+                                    "name": "Violet Galvez",
+                                    "gender": "F"
                                 }
                             ]
                         },
@@ -491,10 +503,14 @@
                         },
                         {
                             "name": "Mani",
+                            "photoThumb": "photos/RichardYamamoto/t_mani.jpg",
+                            "photoFull": "photos/RichardYamamoto/mani.jpg",
                             "gender": "F"
                         },
                         {
                             "name": "Butchy",
+                            "photoThumb": "photos/RichardYamamoto/t_butchy.jpg",
+                            "photoFull": "photos/RichardYamamoto/butchy.jpg",
                             "gender": "M"
                         }
                     ]
