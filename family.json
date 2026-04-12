@@ -30,7 +30,19 @@
                             "name": "Joy Kimi Watanabe"
                         },
                         {
-                            "name": "Stacy Miya Watanabe"
+                            "name": "Stacy Miya Watanabe",
+                            "spouse": {
+                               "name": "Eric Uyeji"
+                            }, 
+                            "children": [
+                                {
+                                    "name": "Emily Uyeji"
+                                },
+                                {
+                                    "name": "Kaylee Uyeji"
+                                }
+
+                            ]
                         }
                     ]
                 },
