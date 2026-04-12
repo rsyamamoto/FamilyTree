@@ -21,7 +21,18 @@
                     },
                     "children": [
                         {
-                            "name": "Sheryl Sueo Watanabe"
+                            "name": "Sheryl Sueo Watanabe",
+                            "spouse": {
+                                "name": "Kevin Kunisaki"
+                            },
+                            "children": [
+                                {
+                                    "name": "Justin Kenji Kunisaki"
+                                },
+                                {
+                                    "name": "Jason Hideo Kunisaki"
+                                }
+                            ]
                         },
                         {
                             "name": "Jill Midori Watanabe"
