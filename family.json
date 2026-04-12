@@ -48,7 +48,15 @@
                             "name": "Martin Yamamoto"
                         },
                         {
-                            "name": "Thomas Yamamoto"
+                            "name": "Thomas Yamamoto",
+                            "spouse": {
+                                "name": "Andrea"
+                            },
+                            "children": [
+                                {
+                                    "name": "Diane Yamamoto"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -59,7 +67,10 @@
                     },
                     "children": [
                         {
-                            "name": "Melissa Yamamoto"
+                            "name": "Melissa Yamamoto",
+                            "spouse": {
+                                "name": "Zackery Jackson"
+                            }
                         },
                         {
                             "name": "Matthew Minoru Yamamoto",
@@ -101,13 +112,19 @@
                     },
                     "children": [
                         {
-                            "name": "Kyle Masami Yamamoto"
+                            "name": "Kyle Masami Yamamoto",
+                            "spouse": {
+                              "name": "Donie"
+                            }
                         },
                         {
                             "name": "Miki Lynn Yamamoto"
                         },
                         {
-                            "name": "Marc Yoshi Yamamoto"
+                            "name": "Marc Yoshi Yamamoto",
+                            "spouse": {
+                                "name": "Meagan Patrick"
+                            }
                         }
                     ]
                 },

@@ -7,39 +7,14 @@
   <style>
     body { font-family: Arial; padding: 20px; }
 
-    .person {
-      margin-left: 20px;
-    }
-
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: bold;
-    }
-
-    .couple, .name {
-      cursor: pointer;
-      position: relative;
-    }
-
-    .children {
-      margin-left: 25px;
-      margin-top: 4px;
-    }
-
-    .toggle {
-      cursor: pointer;
-      padding: 4px 8px;
-      border: 1px solid #aaa;
-      border-radius: 3px;
-      background: #eee;
-      font-size: 16px;
-    }
-
+    .person { margin-left: 20px; }
+    .header { display: flex; align-items: center; gap: 6px; font-weight: bold; }
+    .couple, .name { cursor: pointer; position: relative; }
+    .children { margin-left: 25px; margin-top: 4px; }
+    .toggle { cursor: pointer; padding: 4px 8px; border: 1px solid #aaa; border-radius: 3px; background: #eee; font-size: 16px; }
     .hidden { display: none; }
 
-    /* Hover photo preview (desktop only) */
+    /* Hover preview (desktop only) */
     .hover-photo {
       position: absolute;
       display: none;
@@ -50,28 +25,23 @@
       border-radius: 6px;
       z-index: 999;
     }
+    .hover-photo img { max-width: 160px; max-height: 160px; border-radius: 4px; }
 
-    .hover-photo img {
-      max-width: 160px;
-      max-height: 160px;
-      border-radius: 4px;
-    }
-
-    /* Large selected photo viewer */
+    /* Selected photo viewer */
     .selected-photo {
-      position: fixed;
+      position: fixed !important;
       top: 20px;
       left: 20px;
       border: 3px solid #444;
       background: white;
       padding: 6px;
       border-radius: 8px;
-      z-index: 1000;
-
+      z-index: 999999 !important;
       opacity: 0;
       transform: scale(0.95);
       transition: opacity 0.25s ease, transform 0.25s ease;
       cursor: grab;
+      pointer-events: auto !important;
     }
 
     .selected-photo.visible {
@@ -84,18 +54,18 @@
       max-height: 70vh;
       border-radius: 6px;
       transform-origin: center center;
-      pointer-events: auto;
+      pointer-events: auto !important;
     }
 
-    /* NEW: Dedicated close layer above everything */
+    /* Close button layer */
     #closeLayer {
       position: absolute;
       top: 0;
       right: 0;
       width: 70px;
       height: 70px;
-      z-index: 99999;
-      pointer-events: none;
+      z-index: 1000000 !important;
+      pointer-events: none !important;
     }
 
     .close-btn {
@@ -113,29 +83,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: auto;
+      pointer-events: auto !important;
       touch-action: manipulation;
-    }
-
-    @media (max-width: 600px) {
-      .person { margin-left: 10px; }
-      .children { margin-left: 15px; }
+      z-index: 1000001 !important;
     }
   </style>
 </head>
 
 <body>
-  <h1>Family Tree 4</h1>
-  <h3>Mobile device swipe image down to close</h3>
+  <h1>Family Tree 1</h1>
 
   <div id="tree"></div>
 
-  <!-- Hover preview container -->
   <div id="hoverPreview" class="hover-photo">
     <img id="hoverImg" />
   </div>
 
-  <!-- Large selected photo viewer -->
   <div id="selectedPhoto" class="selected-photo hidden">
     <div id="closeLayer">
       <button id="closePhotoBtn" class="close-btn">✕</button>
@@ -167,19 +130,11 @@
       toggle.textContent = hasChildren ? "-" : "•";
       header.appendChild(toggle);
 
-      if (person.spouse) {
-        const couple = document.createElement("span");
-        couple.className = "couple";
-        couple.textContent = `${person.name} & ${person.spouse.name}`;
-        addPhotoBehavior(couple, person.photoFull);
-        header.appendChild(couple);
-      } else {
-        const name = document.createElement("span");
-        name.className = "name";
-        name.textContent = person.name;
-        addPhotoBehavior(name, person.photoFull);
-        header.appendChild(name);
-      }
+      const label = document.createElement("span");
+      label.className = person.spouse ? "couple" : "name";
+      label.textContent = person.spouse ? `${person.name} & ${person.spouse.name}` : person.name;
+      addPhotoBehavior(label, person.photoFull);
+      header.appendChild(label);
 
       wrapper.appendChild(header);
 
@@ -187,9 +142,7 @@
       childrenBox.className = "children";
 
       if (hasChildren) {
-        person.children.forEach(child => {
-          childrenBox.appendChild(buildPerson(child));
-        });
+        person.children.forEach(child => childrenBox.appendChild(buildPerson(child)));
       }
 
       wrapper.appendChild(childrenBox);
@@ -203,13 +156,8 @@
     }
 
     function collapseAll() {
-      document.querySelectorAll(".children").forEach(box => {
-        box.classList.add("hidden");
-      });
-
-      document.querySelectorAll(".toggle").forEach(t => {
-        if (t.textContent === "-") t.textContent = "+";
-      });
+      document.querySelectorAll(".children").forEach(box => box.classList.add("hidden"));
+      document.querySelectorAll(".toggle").forEach(t => { if (t.textContent === "-") t.textContent = "+"; });
     }
 
     function addPhotoBehavior(element, photoUrl) {
@@ -240,9 +188,7 @@
       element.addEventListener("click", () => {
         selectedImg.src = photoUrl;
         selectedBox.classList.remove("hidden");
-        requestAnimationFrame(() => {
-          selectedBox.classList.add("visible");
-        });
+        requestAnimationFrame(() => selectedBox.classList.add("visible"));
       });
     }
 
@@ -254,7 +200,7 @@
     const closeBtn = document.getElementById("closePhotoBtn");
     const selectedBox = document.getElementById("selectedPhoto");
 
-    /* X BUTTON — now in its own touch layer */
+    /* X BUTTON — now guaranteed to receive touches */
     closeBtn.addEventListener("touchstart", (e) => {
       e.stopPropagation();
       e.preventDefault();
@@ -264,7 +210,6 @@
     closeBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       moved = false;
-
       selectedBox.classList.remove("visible");
       setTimeout(() => selectedBox.classList.add("hidden"), 250);
     });
